@@ -1,6 +1,8 @@
 #include "clargs/clargs.h"
+#include "log_parser.h"
 #include <charconv>
 #include <filesystem>
+#include <fstream>
 #include <iostream>
 
 namespace fs = std::filesystem;
@@ -18,7 +20,7 @@ bool ToInt(const std::string &s, int &out) {
 
 int main(int argc, char *argv[]) {
   Clargs clargs;
-  std::string file_path{""};
+  std::string filePath{""};
   int threshhold{0};
 
   // Register clargs options
@@ -55,19 +57,36 @@ int main(int argc, char *argv[]) {
   }
 
   // Get file path from clargs
-  file_path = clargs.CollectFirstValue("file");
+  filePath = clargs.CollectFirstValue("file");
 
   // Check if file exists
-  if (!fs::exists(file_path)) {
-    LogAnalyzerError("Passed file path does not exist - " + file_path);
+  if (!fs::exists(filePath)) {
+    LogAnalyzerError("Passed file path does not exist - " + filePath);
     return 1;
   }
 
   // Check if file is directory
-  if (fs::is_directory(file_path)) {
-    LogAnalyzerError("Passed file path is directory - " + file_path);
+  if (fs::is_directory(filePath)) {
+    LogAnalyzerError("Passed file path is directory - " + filePath);
     return 1;
   }
 
+  // Attempt to open file
+  std::ifstream inFile(filePath);
+  if (!inFile.is_open()) {
+    LogAnalyzerError("Failed to open file - " + filePath);
+    return 1;
+  }
+
+  // Print out the header
+  std::cout << "=== Log Analyzer v0.1.0 ===" << std::endl;
+  std::cout << "Reading: " << filePath << std::endl << std::endl;
+
+  // Create the LogParser object and print the various summaries
+  // NOTE: could add an option for user to decide what feature prints
+  LogParser logParser(inFile);
+  logParser.PrintParseSummary();
+
+  inFile.close();
   return 0;
 }

@@ -28,6 +28,6 @@ private:
   void ParseLog(std::istream& /* input */);
   bool ParseTimestamp(const std::string & /* text */, std::time_t & /* out */);
 
-  std::vector<LogEntry> entries;
+  std::vector<LogEntry> m_entries;
   int m_malformedLines;
 };
