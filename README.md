@@ -29,3 +29,5 @@ log_analyzer --file [your log file] --threshold [your desired threshold for brut
 ```
 
 ## License
+
+MIT. See [LICENSE](LICENSE).
