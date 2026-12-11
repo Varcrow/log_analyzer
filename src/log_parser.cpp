@@ -122,8 +122,6 @@ void LogParser::DetectBruteForce() {
     alert.ip = ip;
     alert.targets = targets;
     alert.failures = (int)fails.size();
-    alert.firstSeen = fails.front()->timestamp;
-    alert.lastSeen = fails.back()->timestamp;
 
     m_alerts.push_back(alert);
   }
