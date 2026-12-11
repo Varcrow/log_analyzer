@@ -1,7 +1,7 @@
 # log_analyzer
 
 When managing networks it's common to drown in tons of traffic logs. Log analyzer will extract the important bits for you
-eliminating the need to sift through endless files for anomolies.
+eliminating the need to sift through endless files for anomalies.
 
 ![log_analyzer screenshot](docs/screenshot.png)
 
