@@ -10,6 +10,7 @@ LogParser::LogParser(std::istream &input, int threshhold)
     : m_entries({}), m_malformedLines(0), m_threshhold(threshhold) {
   ParseLog(input);
   DetectBruteForce();
+  GetStatsByIP();
 }
 
 void LogParser::PrintParseSummary() {
@@ -54,6 +55,29 @@ void LogParser::PrintBruteForceSummary() {
   }
   std::cout << m_alerts.size() << " suspicious IPs detected." << std::endl
             << std::endl;
+}
+
+void LogParser::PrintStatsByIP() {
+  std::cout << "=== Top Offenders ===" << std::endl << std::endl;
+
+  if (m_stats.empty()) {
+    std::cout << "No log data to report.\n\n";
+    return;
+  }
+
+  std::cout << std::left << std::setw(6) << "Rank" << std::setw(18)
+            << "IP Address" << std::right << std::setw(8) << "Failed"
+            << std::setw(9) << "Success" << "  " << std::left << std::setw(21)
+            << "First Seen" << "Last Seen" << std::endl;
+
+  size_t rank{0};
+  for (const auto &stat : m_stats) {
+    std::cout << std::left << std::setw(6) << rank << std::setw(18) << stat.ip
+              << std::right << std::setw(8) << stat.failures << std::setw(9)
+              << stat.successes << "  " << std::left << std::setw(21)
+              << stat.firstSeen << stat.lastSeen << std::endl;
+    ++rank;
+  }
 }
 
 void LogParser::ParseLog(std::istream &input) {
@@ -130,6 +154,50 @@ void LogParser::DetectBruteForce() {
   // Ip is used as tie breaker
   std::sort(m_alerts.begin(), m_alerts.end(),
             [](const Alert &a, const Alert &b) {
+              if (a.failures != b.failures)
+                return a.failures > b.failures;
+              return a.ip < b.ip;
+            });
+}
+
+void LogParser::GetStatsByIP() {
+  std::unordered_map<std::string, std::vector<const LogEntry *>> groupedEntries;
+
+  // Group entries by IP
+  for (const auto &entry : m_entries) {
+    groupedEntries[entry.ip].push_back(&entry);
+  }
+
+  for (auto &[ip, entries] : groupedEntries) {
+    // Sort by time
+    std::sort(
+        entries.begin(), entries.end(),
+        [](const LogEntry *a, const LogEntry *b) { return a->time < b->time; });
+
+    // Get success and fail counts
+    int successCount{0};
+    for (auto &entry : entries) {
+      if (entry->success) {
+        successCount++;
+      }
+    }
+    int failCount = (int)entries.size() - successCount;
+
+    // Build StatLine
+    StatLine statline = {
+        .ip = ip,
+        .firstSeen = entries.front()->timestamp,
+        .lastSeen = entries.back()->timestamp,
+        .failures = failCount,
+        .successes = successCount,
+    };
+
+    m_stats.push_back(statline);
+  }
+
+  // Sort by fail count, IP as tie breaker again
+  std::sort(m_stats.begin(), m_stats.end(),
+            [](const StatLine &a, const StatLine &b) {
               if (a.failures != b.failures)
                 return a.failures > b.failures;
               return a.ip < b.ip;

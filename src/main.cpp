@@ -87,6 +87,7 @@ int main(int argc, char *argv[]) {
   LogParser logParser(inFile, threshhold);
   logParser.PrintParseSummary();
   logParser.PrintBruteForceSummary();
+  logParser.PrintStatsByIP();
 
   inFile.close();
   return 0;

@@ -49,6 +49,7 @@ private:
 
   std::vector<LogEntry> m_entries;
   std::vector<Alert> m_alerts;
+  std::vector<StatLine> m_stats;
   int m_malformedLines;
   int m_threshhold;
 };
