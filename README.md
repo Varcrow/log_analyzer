@@ -27,6 +27,9 @@ Currently log_analyzer only supports the following format: 2026-12-10 08:15:02 [
 ```bash
 log_analyzer --file [your log file] --threshold [your desired threshold for bruteforce warnings]
 ```
+## Misc
+This project was built with Clargs for parsing command line arguments which is one of my libraries
+Check it out here: [Clargs](https://github.com/Varcrow/clargs.git)
 
 ## License
 
