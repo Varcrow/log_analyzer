@@ -70,13 +70,13 @@ void LogParser::PrintStatsByIP() {
             << std::setw(9) << "Success" << "  " << std::left << std::setw(21)
             << "First Seen" << "Last Seen" << std::endl;
 
-  size_t rank{0};
+  size_t rank{1};
   for (const auto &stat : m_stats) {
     std::cout << std::left << std::setw(6) << rank << std::setw(18) << stat.ip
               << std::right << std::setw(8) << stat.failures << std::setw(9)
               << stat.successes << "  " << std::left << std::setw(21)
               << stat.firstSeen << stat.lastSeen << std::endl;
-    ++rank;
+    rank++;
   }
 }
 
