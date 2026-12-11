@@ -58,7 +58,7 @@ void LogParser::PrintBruteForceSummary() {
 }
 
 void LogParser::PrintStatsByIP() {
-  std::cout << "=== Top Offenders ===" << std::endl << std::endl;
+  std::cout << "=== IP Stats ===" << std::endl << std::endl;
 
   if (m_stats.empty()) {
     std::cout << "No log data to report.\n\n";
