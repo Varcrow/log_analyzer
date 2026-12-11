@@ -17,17 +17,30 @@ struct LogEntry {
   std::string ip;
 };
 
+struct Alert {
+    std::string ip;
+    std::string targets;
+    std::string firstSeen;
+    std::string lastSeen;
+    int failures;
+};
+
 class LogParser {
 public:
   LogParser() = delete;
-  LogParser(std::istream & /* input */);
+  LogParser(std::istream & /* input */, int /* threshhold */);
 
   void PrintParseSummary();
+  void PrintBruteForceSummary();
+  void PrintTopOffenders();
 
 private:
   void ParseLog(std::istream& /* input */);
+  void DetectBruteForce();
   bool ParseTimestamp(const std::string & /* text */, std::time_t & /* out */);
 
   std::vector<LogEntry> m_entries;
+  std::vector<Alert> m_alerts;
   int m_malformedLines;
+  int m_threshhold;
 };

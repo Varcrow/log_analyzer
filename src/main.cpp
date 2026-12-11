@@ -79,13 +79,14 @@ int main(int argc, char *argv[]) {
   }
 
   // Print out the header
-  std::cout << "=== Log Analyzer v0.1.0 ===" << std::endl;
+  std::cout << "=== Log Analyzer v0.1.0 ===" << std::endl << std::endl;
   std::cout << "Reading: " << filePath << std::endl << std::endl;
 
   // Create the LogParser object and print the various summaries
   // NOTE: could add an option for user to decide what feature prints
-  LogParser logParser(inFile);
+  LogParser logParser(inFile, threshhold);
   logParser.PrintParseSummary();
+  logParser.PrintBruteForceSummary();
 
   inFile.close();
   return 0;
